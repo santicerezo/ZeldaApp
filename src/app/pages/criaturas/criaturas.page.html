@@ -1,0 +1,49 @@
+<app-header></app-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    @for(creature of creaturesList;track creature.id){
+    <ion-item [id]='"open-modal"+creature.id'>
+      <ion-avatar slot="start">
+        <ion-img [src]="creature.image"></ion-img>
+      </ion-avatar>
+      <ion-label>
+        <h2>{{creature.name}}</h2>
+        <p>
+          {{creature.common_locations?.[0]}},{{creature.common_locations?.[1]}}
+        </p>
+      </ion-label>
+
+      <span>
+        @for(heart of heartCounter(creature.hearts_recovered);track heart) {
+        <ion-icon name="heart" color="danger"></ion-icon>
+        }
+      </span>
+    </ion-item>
+    <ion-modal
+      [trigger]='"open-modal"+creature.id'
+      class="modal-class"
+      (onWillDismiss)="cancel()"
+    >
+      <ng-template>
+        <ion-header>
+          <ion-toolbar color="medium" lines="none">
+            <ion-title>{{creature.name}}</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="cancel()"> CLOSE </ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content color="medium" class="ion-padding">
+          <ion-card color="dark">
+            <ion-img [src]="creature.image"></ion-img>
+            <ion-card-content>
+              <p>{{creature.description}}</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+    }
+  </ion-list>
+</ion-content>

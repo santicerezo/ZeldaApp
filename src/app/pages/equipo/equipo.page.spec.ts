@@ -1,13 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { EquipoPage } from './equipo.page';
 
-import { HomePage } from './home.page';
+describe('EquipoPage', () => {
+  let component: EquipoPage;
+  let fixture: ComponentFixture<EquipoPage>;
 
-describe('HomePage', () => {
-  let component: HomePage;
-  let fixture: ComponentFixture<HomePage>;
-
-  beforeEach(async () => {
-    fixture = TestBed.createComponent(HomePage);
+  beforeEach(() => {
+    fixture = TestBed.createComponent(EquipoPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
